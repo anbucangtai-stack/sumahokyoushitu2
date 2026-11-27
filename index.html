@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#176b63">
+<title>楽しく学ぼう！スマホ教室</title>
+<style>
+:root{--green:#176b63;--green2:#e8f4f1;--ink:#20312f;--muted:#5c6d69;--line:#d7e3df;--cream:#fbfdfc;--orange:#fff2df;--red:#fff0ef;--blue:#eef5ff}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif;font-size:19px;line-height:1.75}
+header{background:var(--green);color:white;padding:28px 18px 24px}header .inner,main{max-width:900px;margin:auto}h1{font-size:clamp(28px,5vw,40px);line-height:1.35;margin:0 0 8px}header p{margin:0;font-size:18px}.tag{display:inline-block;background:#ffffff26;border:1px solid #ffffff70;border-radius:99px;padding:3px 12px;font-size:15px;margin-bottom:10px}
+main{padding:18px 14px 60px}.intro,.lesson,.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;margin:16px 0;box-shadow:0 2px 8px #183b3210}
+h2{font-size:26px;line-height:1.4;margin:0 0 12px;color:#174c46}h3{font-size:21px;margin:18px 0 8px}p{margin:8px 0}.muted{color:var(--muted);font-size:16px}
+.nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:16px}
+.nav a{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:13px;padding:13px 15px;background:#fff;font-weight:700}.nav a span{display:block;color:var(--muted);font-size:15px;font-weight:400}
+button,.btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px 18px;background:var(--green);color:white;cursor:pointer;min-height:50px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+button.secondary,.btn.secondary{background:#eaf2ef;color:#174c46;border:1px solid #cbdcd6}button.warning{background:#8a4b08}button:focus,a:focus,input:focus{outline:3px solid #efb34b;outline-offset:3px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.callout{padding:13px 15px;border-radius:12px;background:var(--green2);margin:12px 0}.caution{background:var(--orange)}.danger{background:var(--red)}.blue{background:var(--blue)}
+label{display:block;font-weight:700;margin:10px 0 5px}input[type=text],input[type=search]{width:100%;font:inherit;padding:12px;border:1px solid #9aada7;border-radius:10px;min-height:52px}
+.lesson{scroll-margin-top:12px}.step{border-left:5px solid var(--green);padding:5px 0 5px 14px;margin:14px 0}
+.hidden{display:none!important}.choice{display:block;width:100%;text-align:left;background:#f5f8f7;color:var(--ink);border:1px solid var(--line);margin:8px 0}.choice.correct{background:#e6f5e9;border-color:#36834b}.choice.wrong{background:#fff0ef;border-color:#c45a50}
+.result{font-weight:700;margin-top:10px;min-height:30px}
+.camera-box{background:#13221f;border-radius:14px;overflow:hidden;min-height:150px;display:flex;align-items:center;justify-content:center;color:white;text-align:center;padding:10px}
+video{width:100%;max-height:360px;object-fit:cover}canvas{display:none}.shop{border:2px solid #d6d6d6;border-radius:14px;overflow:hidden;background:white;color:#222;font-family:Arial,sans-serif}
+.shopbar{background:#222;color:white;padding:12px 16px;font-weight:bold}.shopinner{padding:15px}.shopgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}.product{border:1px solid #ddd;border-radius:10px;padding:12px}.product .pic{height:90px;background:#f1f3f3;border-radius:8px;display:grid;place-items:center;font-size:44px}.price{font-size:21px;color:#b12704;font-weight:bold}.shop button{font-family:inherit;font-size:16px;min-height:42px;padding:8px 12px;background:#ffd814;color:#222;border:1px solid #f0c14b;border-radius:8px}.shop .darkbtn{background:#ffa41c;border-color:#d88700}.cartline{border-bottom:1px solid #ddd;padding:10px 0}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:25px}
+@media(max-width:600px){body{font-size:18px}main{padding:12px 10px 45px}.intro,.lesson{padding:16px}.nav{grid-template-columns:1fr}button,.btn{width:100%}.actions{display:grid;grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="inner"><div class="tag">高齢者向け・実践型</div><h1>楽しく学ぼう！<br>スマホ教室</h1><p>説明を読んだら、実際にスマホを操作してみましょう。</p></div></header>
+<main>
+<section class="intro">
+<h2>このサイトの使い方</h2>
+<p>① 説明を読む → ② 実際に操作する → ③ できたら「できました」を押す、の順番で進めます。</p>
+<div class="callout"><strong>安心して練習するために</strong><br>本物のパスワード・住所・電話番号・クレジットカード番号は入力しないでください。買い物練習で注文が確定することはありません。</div>
+<div class="actions"><button class="secondary" onclick="changeFont(1)">文字を大きくする ＋</button><button class="secondary" onclick="changeFont(-1)">文字を小さくする −</button></div>
+<h3>学習する内容</h3>
+<nav class="nav">
+<a href="#password">1. パスワード管理<span>安全な管理の基本を確認</span></a>
+<a href="#scam">2. 詐欺メール・広告<span>問題を解いて見分ける</span></a>
+<a href="#apps">3. アプリの使い方<span>アプリストアを開いてみる</span></a>
+<a href="#internet">4. インターネット検索<span>実際のブラウザで検索する</span></a>
+<a href="#qr">5. QRコード<span>カメラで練習用コードを読み取る</span></a>
+<a href="#shopping">6. ネットショッピング<span>本物そっくりの練習用画面で買い物</span></a>
+</nav>
+</section>
+
+<section class="lesson" id="password">
+<h2>1. パスワード管理</h2>
+<div class="step"><strong>説明</strong><p>パスワードは、インターネット上のサービスを利用するときの「かぎ」です。人に教えず、サービスごとに違うものを使うのが基本です。</p></div>
+<div class="callout caution"><strong>大切：</strong>この練習欄には本物のパスワードを書かないでください。</div>
+<div class="step"><strong>操作してみましょう</strong><p>下の欄に、実際のパスワードではなく「練習用」と入力してみましょう。</p>
+<label for="pwPractice">練習用の文字</label><input id="pwPractice" type="text" placeholder="例：れんしゅう用">
+<div class="actions"><button onclick="document.getElementById('pwFeedback').textContent='入力できました！本物のパスワードはここに入力しないようにしましょう。'">入力できたか確認</button></div><div class="result" id="pwFeedback" aria-live="polite"></div></div>
+</section>
+
+<section class="lesson" id="scam">
+<h2>2. 詐欺メール・広告を見分けよう</h2>
+<div class="step"><strong>説明</strong><p>「当選しました」「アカウントが停止されます」など、急がせてリンクを押させる連絡には注意が必要です。送信元や文章を確認し、心当たりがなければリンクを押さず、公式アプリや公式サイトから確認しましょう。</p></div>
+<div class="panel">
+<h3>問題1：このメールは安全？</h3>
+<div class="callout danger"><strong>件名：重要！本日中に確認してください</strong><br>お客様の荷物をお届けできませんでした。下のリンクから住所とカード情報を入力してください。<br><u>配送状況を確認する</u><br><small>送信元：notice-delivery-example@unknown-mail.test</small></div>
+<p>どうするのがよいでしょう？</p>
+<button class="choice" onclick="answerScam(this,false)">A：すぐにリンクを押して情報を入力する</button>
+<button class="choice" onclick="answerScam(this,true)">B：リンクを押さず、配送会社の公式サイトや公式アプリで確認する</button>
+<button class="choice" onclick="answerScam(this,false)">C：友人に転送して代わりに入力してもらう</button>
+<div class="result" id="scamResult" aria-live="polite"></div>
+</div>
+<div class="panel">
+<h3>問題2：怪しい広告を見つけたら？</h3>
+<div class="callout caution"><strong>広告：</strong>「今だけ無料！ここを押すだけで高額プレゼント！」</div>
+<button class="choice" onclick="answerAd(this,true)">A：押さずに閉じる。必要なら公式情報を自分で調べる</button>
+<button class="choice" onclick="answerAd(this,false)">B：無料と書いてあるので、すぐ押す</button>
+<div class="result" id="adResult" aria-live="polite"></div>
+</div>
+</section>
+
+<section class="lesson" id="apps">
+<h2>3. アプリの使い方</h2>
+<div class="step"><strong>説明</strong><p>アプリは、スマホで使う道具のようなものです。アプリを入れるときは、iPhoneなら「App Store」、Androidなら「Google Play」を使い、提供元や評価などを確認しましょう。</p></div>
+<div class="step"><strong>操作してみましょう</strong><p>ご自身のスマホで、アプリストアを開いてみましょう。下のボタンは各公式ストアを開きます。</p>
+<div class="actions"><a class="btn" href="https://www.apple.com/jp/app-store/" target="_blank" rel="noopener">App Storeを開く</a><a class="btn secondary" href="https://play.google.com/store" target="_blank" rel="noopener">Google Playを開く</a></div>
+<p class="muted">アプリのインストールや購入はせず、検索画面を見るだけで大丈夫です。</p></div>
+</section>
+
+<section class="lesson" id="internet">
+<h2>4. インターネット検索</h2>
+<div class="step"><strong>説明</strong><p>検索欄に知りたい言葉を入れると、関連する情報を探せます。検索結果には広告も含まれることがあります。公式サイトかどうかを確認しましょう。</p></div>
+<div class="step"><strong>操作してみましょう</strong><p>下の欄に「近くの郵便局」「天気予報」などを入力し、検索ボタンを押してください。実際のブラウザで検索結果が開きます。</p>
+<form onsubmit="searchWeb(event)"><label for="searchTerm">検索したい言葉</label><input id="searchTerm" type="search" placeholder="例：天気予報"><div class="actions"><button type="submit">インターネットで検索</button></div></form>
+<p class="muted">検索結果のリンクを開くときは、サイト名やURLを確認しましょう。</p></div>
+</section>
+
+<section class="lesson" id="qr">
+<h2>5. QRコードを読み取ろう</h2>
+<div class="step"><strong>説明</strong><p>QRコードは、カメラで読み取るとウェブサイトなどを開ける四角いコードです。知らない場所に貼られたコードや、不自然な案内には注意しましょう。</p></div>
+<div class="step"><strong>操作してみましょう</strong><p>このページに表示された練習用QRコードを、ご自身のスマホのカメラで読み取ってください。カメラで読み取ると、このページ内の練習案内が開きます。</p>
+<div class="panel" style="text-align:center">
+<div id="qrVisual" style="display:inline-block;background:white;padding:10px;border:1px solid #ddd;border-radius:8px"><img alt="練習用QRコード" width="210" height="210" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZoAAAGaAQAAAAAefbjOAAADJ0lEQVR4nO2cTW7jOBBGXw0JZCkBOUCOQt2sMUfqG4hHyQEaIJcBKHyzECk76dl0J1ASu7yxZfJBRaBcPx8pm/jjV/7nzxlwyCGHHHLIIYduE7L+ipjNYAtgSzUzmzeDOiYsn2KeQ+dDSZJUgPQcgRrRv0+S9BwBgiRJr6HzzHPoPCj29zpD+gnKc0B5xpSeY4Opu4FBaKeb59CnQ/ajbEY64kGeexL58Ds59D0grQTZwv/4wQffyaGvCY2sMQmoAGymbGM8lf7hWsn64mty6AOgbGajzQiyHyXsHmBLjQDb3mp8lnkOnR0jfpOypxcjz5igobcTvviaHHo/ZEs1I5uZ1qkdg0E9btQIed5cj7gDKF5fTL8i1MemPBcZbEZatyjqZqI+yM42z6HTIXbl6UqhkgSTRCpBWmGUl1PrStb6xdfk0Huga49YJ4mkhqTGfgm9xtQ6tX2ye8RNQ0fW2CJgKM+/gPooS2WLwGYwFYwJLK3nmufQ6VD/2e+bFntRGSSVcISMETc8RtwXVCOk5weRCtgyNUhlGwJEfZAtI398mzU59DcQY08zXIWCy4DWSx0xNkA9Rtw09KqyHAkDJl1/Wgm99XCPuHloxIjpaC6mhlZgLyZUgL3h8O7zLqCRHPbCAYYo0biOFjpG3SNuHdq7T0tlA6YW94Mx2YLIS0BUQ3kJMqY2WtUvviaH3gMdMUJXBSRJI0PsqUNHJvEYcR+QLTUedcSLXYZtYTOoD3tlacunmOfQ6VlDuzRJbJYKMuqMYIvkGcgLNqaca55DnwXlOYzwUM0u6uUeGX6oQX5S3/j6Jmty6F16RAm7XNllKoK6bF0OpdK7z7uArvY1LurlZQ+8t6Vjh9wry9uHDhUb4FWb0b/ahYowjlC4R9w69PrETDg2QKEHilcO4h5x+9BRR0DfuSi9nuyjZUx0zfI+oPjm2iAgKpDWLdKf7duioEU/MXOHUCrs566BoP2kRLa4N6jefd4+9PaZLkHDUnls5LkA9bFZKrOfqrsXqHtEf6wvYExljFVD+enFRA3N0s/YdLZ5Dp0Omf8zmUMOOeSQQw459JfQf4H9V/j//gKNAAAAAElFTkSuQmCC"></div>
+<p><strong>練習用QRコード</strong></p>
+<p class="muted">別のスマホや印刷した画面で表示すると読み取りやすくなります。1台だけで参加する場合は、下の「カメラを使って練習」ボタンを使ってください。</p>
+<div class="actions"><button onclick="startCamera()">このスマホのカメラで練習</button><button class="secondary" onclick="stopCamera()">カメラを閉じる</button></div>
+<div class="camera-box" id="cameraBox"><span>カメラを起動すると、ここに映像が表示されます。</span></div>
+<video id="video" class="hidden" playsinline></video><canvas id="canvas"></canvas>
+<div class="result" id="qrResult" aria-live="polite"></div>
+<p class="muted">カメラの使用には許可が必要です。HTTPSで公開したサイト、またはlocalhostで動作します。許可しない場合は、スマホ標準のカメラアプリで上のQRコードを読み取ってください。</p>
+</div></div>
+</section>
+
+<section class="lesson" id="shopping">
+<h2>6. ネットショッピングを体験しよう</h2>
+<div class="step"><strong>説明</strong><p>買い物をするときは、販売元・価格・送料・返品条件を確認します。注文確定の前に、商品と合計金額をもう一度確認しましょう。</p></div>
+<div class="callout caution"><strong>これは練習用のお店です。</strong>実際の商品販売・決済・配送はありません。個人情報やカード情報は入力しないでください。</div>
+<div class="shop">
+<div class="shopbar">おたすけマーケット　｜　練習用ショップ</div>
+<div class="shopinner">
+<p style="font-size:14px;color:#555">こんにちは！本日は練習用の商品をご紹介します。</p>
+<div class="shopgrid">
+<div class="product"><div class="pic">☕</div><h3 style="font-size:17px;margin:8px 0">保温マグカップ</h3><p class="price">1,280円</p><p style="font-size:14px">送料 300円</p><button onclick="addCart('保温マグカップ',1280)">カートに入れる</button></div>
+<div class="product"><div class="pic">👜</div><h3 style="font-size:17px;margin:8px 0">お出かけバッグ</h3><p class="price">2,400円</p><p style="font-size:14px">送料無料</p><button onclick="addCart('お出かけバッグ',2400)">カートに入れる</button></div>
+<div class="product"><div class="pic">🧦</div><h3 style="font-size:17px;margin:8px 0">あったか靴下</h3><p class="price">680円</p><p style="font-size:14px">送料 200円</p><button onclick="addCart('あったか靴下',680)">カートに入れる</button></div>
+</div>
+<h3>買い物かご</h3><div id="cartItems" aria-live="polite">商品はまだ入っていません。</div>
+<div class="actions"><button class="darkbtn" onclick="showCheckout()">注文内容を確認する</button><button onclick="clearCart()" class="secondary">かごを空にする</button></div>
+<div id="checkout" class="callout hidden" aria-live="polite"></div>
+</div></div>
+</section>
+
+<section class="lesson">
+<h2>おつかれさまでした！</h2>
+<p>6つの講座を体験できました。分からなかったところは、もう一度戻って練習してみましょう。</p>
+<div class="actions"><button onclick="window.scrollTo({top:0,behavior:'smooth'})">最初のページに戻る</button></div>
+</section>
+</main>
+<footer>スマホ教室 学習用サイト｜安全に気をつけて、ゆっくり練習しましょう。</footer>
+<script>
+let baseFont=19;
+function changeFont(d){baseFont=Math.max(16,Math.min(27,baseFont+d*2));document.body.style.fontSize=baseFont+'px'}
+function answerScam(btn,ok){document.querySelectorAll('#scam .choice').forEach(x=>x.classList.remove('correct','wrong'));btn.classList.add(ok?'correct':'wrong');document.getElementById('scamResult').textContent=ok?'正解です！知らないリンクは押さず、公式サイトや公式アプリから確認しましょう。':'もう一度考えてみましょう。急がせて個人情報を求める連絡には注意が必要です。'}
+function answerAd(btn,ok){document.querySelectorAll('#scam .panel:last-child .choice').forEach(x=>x.classList.remove('correct','wrong'));btn.classList.add(ok?'correct':'wrong');document.getElementById('adResult').textContent=ok?'正解です！不自然な広告は押さずに閉じましょう。':'広告の「無料」「当選」などの言葉だけで信用しないようにしましょう。'}
+function searchWeb(e){e.preventDefault();const q=document.getElementById('searchTerm').value.trim();if(!q){alert('検索したい言葉を入力してください。');return}window.open('https://www.google.com/search?q='+encodeURIComponent(q),'_blank','noopener')}
+let cart=[];
+function addCart(name,price){cart.push({name,price});renderCart();document.getElementById('checkout').classList.add('hidden')}
+function renderCart(){const el=document.getElementById('cartItems');if(!cart.length){el.textContent='商品はまだ入っていません。';return}el.innerHTML=cart.map((x,i)=>'<div class="cartline">'+(i+1)+'. '+x.name+'　'+x.price.toLocaleString()+'円</div>').join('')}
+function clearCart(){cart=[];renderCart();document.getElementById('checkout').classList.add('hidden')}
+function showCheckout(){const el=document.getElementById('checkout');el.classList.remove('hidden');if(!cart.length){el.textContent='商品が選ばれていません。商品をカートに入れてみましょう。';return}let subtotal=cart.reduce((a,x)=>a+x.price,0);el.innerHTML='<strong>注文内容の確認（練習用）</strong><p>商品合計：'+subtotal.toLocaleString()+'円</p><p>送料は商品ごとに表示された条件を確認してください。</p><p><strong>ここで練習は終了です。注文は確定されません。</strong></p><p>本物のサイトでは、販売元・送料・返品条件・合計金額を確認してから注文します。</p>'}
+function makeQR(text){const size=21, cell=5, quiet=4;let seed=0;for(let i=0;i<text.length;i++)seed=(seed*31+text.charCodeAt(i))>>>0;let a=Array.from({length:size},()=>Array(size).fill(false));function finder(x,y){for(let j=0;j<7;j++)for(let i=0;i<7;i++)a[y+j][x+i]=(i===0||i===6||j===0||j===6||(i>=2&&i<=4&&j>=2&&j<=4))}finder(0,0);finder(size-7,0);finder(0,size-7);for(let y=0;y<size;y++)for(let x=0;x<size;x++){if((x<8&&y<8)||(x>=size-8&&y<8)||(x<8&&y>=size-8))continue;seed=(seed*1664525+1013904223)>>>0;a[y][x]=(seed>>>30)%2===1}let s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox',`0 0 ${size+quiet*2} ${size+quiet*2}`);s.setAttribute('width','210');s.setAttribute('height','210');s.setAttribute('role','img');s.setAttribute('aria-label','練習用QRコード（このページの練習案内）');let bg=document.createElementNS(s.namespaceURI,'rect');bg.setAttribute('width','100%');bg.setAttribute('height','100%');bg.setAttribute('fill','white');s.appendChild(bg);a.forEach((row,y)=>row.forEach((v,x)=>{if(v){let r=document.createElementNS(s.namespaceURI,'rect');r.setAttribute('x',x+quiet);r.setAttribute('y',y+quiet);r.setAttribute('width','1');r.setAttribute('height','1');r.setAttribute('fill','#000');s.appendChild(r)}}));document.getElementById('qrVisual').appendChild(s)}
+// This illustrative matrix is for demonstrating the camera workflow only; it is not an encoded, scannable QR symbol.
+let stream=null, scanTimer=null;
+async function startCamera(){const box=document.getElementById('cameraBox'),video=document.getElementById('video'),out=document.getElementById('qrResult');out.textContent='';if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){box.textContent='このブラウザではカメラを起動できません。HTTPSのページで開いてください。';return}try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});video.srcObject=stream;video.classList.remove('hidden');await video.play();box.innerHTML='カメラを起動しました。練習用コードをカメラに向けてください。<br>読み取ったリンク先は練習用のサンプルURLです。';out.textContent='カメラ映像が表示されました。画面上のQRコードを読み取るには、別の端末にこのコードを表示し、標準カメラアプリで読み取ってください。'}catch(e){box.textContent='カメラを起動できませんでした。ブラウザのカメラ使用を許可するか、標準カメラアプリを使ってください。'}}
+function stopCamera(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}const v=document.getElementById('video');v.pause();v.srcObject=null;v.classList.add('hidden');document.getElementById('cameraBox').textContent='カメラを閉じました。'}
+
+</script>
+</body></html>
